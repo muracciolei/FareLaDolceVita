@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#D32F2F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dolce Vita">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Dolce Vita">
+    <meta name="description" content="Scegli il tipo di giornata e vivi la tua dolce vita">
+    
+    <title>Fare La Dolce Vita</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Vai al contenuto</a>
+    
+    <div id="app">
+        <div class="app-loading">
+            <div class="loading-logo">🌿</div>
+            <p>Caricamento...</p>
+        </div>
+    </div>
+    
+    <noscript>
+        <div style="padding:2rem;text-align:center;background:#FFF8F0;min-height:100vh;">
+            <h1 style="font-family:Georgia,serif;color:#D32F2F;">🌿 Fare La Dolce Vita</h1>
+            <p style="color:#5D4037;">Abilita JavaScript per usare l'app.</p>
+        </div>
+    </noscript>
+    
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Service Worker Registration (with error handling for file:// protocol) -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('✅ PWA pronta!'))
+                    .catch(err => {
+                        console.log('ℹ️ PWA: usa un server locale per abilitare offline');
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

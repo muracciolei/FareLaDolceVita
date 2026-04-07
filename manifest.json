@@ -1,0 +1,27 @@
+{
+  "name": "Fare La Dolce Vita",
+  "short_name": "Dolce Vita",
+  "description": "Scegli il tipo di giornata e vivi la tua dolce vita",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFF8F0",
+  "theme_color": "#D32F2F",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%23FFF8F0' width='512' height='512' rx='64'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='280'>🌿</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%23FFF8F0' width='512' height='512' rx='64'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='280'>🌿</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "productivity", "health"],
+  "lang": "it-IT",
+  "dir": "ltr"
+}

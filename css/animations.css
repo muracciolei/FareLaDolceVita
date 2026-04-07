@@ -1,0 +1,497 @@
+/**
+ * =====================================================
+ * ANIMATIONS.CSS — Fare La Dolce Vita
+ * =====================================================
+ * File: css/animations.css
+ * Descrizione: Keyframes e classi di animazione per
+ *              effetti visivi e transizioni.
+ * 
+ * INDICE:
+ * 1. Keyframes
+ * 2. Animation Classes
+ * 3. Transition Classes
+ * 4. Intersection Observer Animations
+ * =====================================================
+ */
+
+/* =====================================================
+   1. KEYFRAMES
+   ===================================================== */
+
+/* --- Fade Animations --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* --- Scale Animations --- */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes scaleOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* --- Slide Animations --- */
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* --- Rotate Animations --- */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rotateIn {
+    from {
+        opacity: 0;
+        transform: rotate(-180deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0deg);
+    }
+}
+
+/* --- Float Animation --- */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* --- Shimmer Effect --- */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* --- Pulse Effects --- */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes ping {
+    75%, 100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* --- Glow Effect --- */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(211, 47, 47, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(211, 47, 47, 0.8);
+    }
+}
+
+
+/* =====================================================
+   2. ANIMATION CLASSES
+   ===================================================== */
+
+/* Fade animations */
+.animate-fadeIn {
+    animation: fadeIn var(--duration-slowest) var(--ease-out) forwards;
+}
+
+.animate-fadeOut {
+    animation: fadeOut var(--duration-slow) var(--ease-in) forwards;
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp var(--duration-slower) var(--ease-out) forwards;
+}
+
+.animate-fadeInDown {
+    animation: fadeInDown var(--duration-slower) var(--ease-out) forwards;
+}
+
+/* Scale animations */
+.animate-scaleIn {
+    animation: scaleIn var(--duration-slower) var(--ease-out) forwards;
+}
+
+.animate-bounce {
+    animation: bounce 1s ease-in-out infinite;
+}
+
+.animate-bounceIn {
+    animation: bounceIn var(--duration-slow) var(--ease-out) forwards;
+}
+
+/* Slide animations */
+.animate-slideInUp {
+    animation: slideInUp var(--duration-slow) var(--ease-out) forwards;
+}
+
+.animate-slideInRight {
+    animation: slideInRight var(--duration-slow) var(--ease-out) forwards;
+}
+
+/* Rotate animations */
+.animate-rotate {
+    animation: rotate 1s linear infinite;
+}
+
+/* Float animation */
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse animations */
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-glow {
+    animation: glow 2s ease-in-out infinite;
+}
+
+/* Staggered animation delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* Animation timing variations */
+.duration-fast { animation-duration: var(--duration-fast); }
+.duration-normal { animation-duration: var(--duration-normal); }
+.duration-slow { animation-duration: var(--duration-slow); }
+.duration-slower { animation-duration: var(--duration-slower); }
+.duration-slowest { animation-duration: var(--duration-slowest); }
+
+
+/* =====================================================
+   3. TRANSITION CLASSES
+   ===================================================== */
+
+/* Transition utilities */
+.transition-none { transition: none; }
+.transition-all { transition: all var(--duration-normal) var(--ease-in-out); }
+.transition-colors { transition: color var(--duration-fast) var(--ease-in-out),
+                              background-color var(--duration-fast) var(--ease-in-out),
+                              border-color var(--duration-fast) var(--ease-in-out); }
+.transition-transform { transition: transform var(--duration-normal) var(--ease-in-out); }
+.transition-opacity { transition: opacity var(--duration-normal) var(--ease-in-out); }
+
+/* Hover scale effect */
+.hover-scale {
+    transition: transform var(--duration-normal) var(--ease-bounce);
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+/* Hover lift effect */
+.hover-lift {
+    transition: transform var(--duration-normal) var(--ease-out),
+                box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Hover grow effect */
+.hover-grow {
+    transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.hover-grow:hover {
+    transform: scale(1.02);
+}
+
+/* Click press effect */
+.press-effect:active {
+    transform: scale(0.98);
+}
+
+
+/* =====================================================
+   4. INTERSECTION OBSERVER ANIMATIONS
+   ===================================================== */
+
+/* Base class for elements that should animate on scroll */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity var(--duration-slower) var(--ease-out),
+                transform var(--duration-slower) var(--ease-out);
+}
+
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Animation variations for scroll */
+.animate-on-scroll.fade-in-left {
+    transform: translateX(-30px);
+}
+
+.animate-on-scroll.fade-in-left.is-visible {
+    transform: translateX(0);
+}
+
+.animate-on-scroll.fade-in-right {
+    transform: translateX(30px);
+}
+
+.animate-on-scroll.fade-in-right.is-visible {
+    transform: translateX(0);
+}
+
+.animate-on-scroll.scale-in {
+    transform: scale(0.9);
+}
+
+.animate-on-scroll.scale-in.is-visible {
+    transform: scale(1);
+}
+
+/* Staggered children animation */
+.stagger-children > * {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity var(--duration-slow) var(--ease-out),
+                transform var(--duration-slow) var(--ease-out);
+}
+
+.stagger-children.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+.stagger-children.is-visible > *:nth-child(2) { transition-delay: 100ms; }
+.stagger-children.is-visible > *:nth-child(3) { transition-delay: 200ms; }
+.stagger-children.is-visible > *:nth-child(4) { transition-delay: 300ms; }
+.stagger-children.is-visible > *:nth-child(5) { transition-delay: 400ms; }
+.stagger-children.is-visible > *:nth-child(6) { transition-delay: 500ms; }
+.stagger-children.is-visible > *:nth-child(7) { transition-delay: 600ms; }
+.stagger-children.is-visible > *:nth-child(8) { transition-delay: 700ms; }
+.stagger-children.is-visible > *:nth-child(9) { transition-delay: 800ms; }
+.stagger-children.is-visible > *:nth-child(10) { transition-delay: 900ms; }
+
+.stagger-children.is-visible > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   5. SPECIAL ANIMATIONS
+   ===================================================== */
+
+/* Hero title animation */
+.hero-title {
+    animation: fadeInUp var(--duration-slowest) var(--ease-out) forwards;
+    opacity: 0;
+}
+
+.hero-subtitle {
+    animation: fadeInUp var(--duration-slowest) var(--ease-out) forwards;
+    animation-delay: 200ms;
+    opacity: 0;
+}
+
+.hero-cta {
+    animation: fadeInUp var(--duration-slowest) var(--ease-out) forwards;
+    animation-delay: 400ms;
+    opacity: 0;
+}
+
+/* Card entrance animation */
+.card-enter {
+    animation: scaleIn var(--duration-slow) var(--ease-out) forwards;
+    opacity: 0;
+}
+
+/* Success checkmark animation */
+@keyframes checkmark {
+    0% {
+        stroke-dashoffset: 50;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+.success-check {
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    animation: checkmark 0.5s ease-out forwards;
+}
+
+/* Confetti-like celebration */
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    animation: confetti-fall 3s ease-out forwards;
+    pointer-events: none;
+    z-index: var(--z-max);
+}
